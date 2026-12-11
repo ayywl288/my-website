@@ -24,3 +24,16 @@ py -m http.server 8080 --bind 127.0.0.1
 ## 本地版本记录
 
 最早的本地提交是重建的旧版界面基线，用于对照或回退。后续改版先检查桌面和手机排版，再新增本地提交；提交不等于部署。
+
+## 图片与浏览器缓存
+
+首页游戏轮播的 game-shots 为每张图保留原图（点击「查看原图」才打开）及带内容版本的 WebP。网页默认只取优化图；换图时保留新的版本名，不覆盖旧的版本化文件。同步时先发布 images/optimized/，再发布新首页与样式。不要覆盖主站独立的 media/ 视频和 GIF。
+
+Cloudflare Workers 静态资源读取仓库根目录的 _headers。Nginx 可在现有 HTTPS 站点的 server 块内加下面这个独立位置规则；只缓存带版本的优化图，不把主页或原图设成长缓存。先运行 nginx -t，通过后再重新加载。
+
+```nginx
+location ^~ /images/optimized/ {
+    try_files $uri =404;
+    expires 1y;
+}
+```

@@ -929,3 +929,10 @@ section[id],main { scroll-margin-top:85px; }
     border-image-slice:0 fill;
   }
 }
+
+/* Keep the original link next to the current title without moving reel controls. */
+.games .game-caption-title { display:flex; flex:1; align-items:center; flex-wrap:wrap; column-gap:.75rem; row-gap:2px; min-width:0; }
+.games .game-caption-title strong { flex:0 1 auto; }
+.games .game-original { color:var(--muted); font-size:12px; text-underline-offset:3px; white-space:nowrap; }
+.games .game-original:hover { color:var(--ink); }
+.games .game-panel img:not([src]) { visibility:hidden; }
